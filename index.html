@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>春节代币红包雨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景层 -->
+    <div class="bg-layer">
+        <div class="bg-gradient"></div>
+        <div class="bg-pattern"></div>
+        <div class="bg-glow glow-1"></div>
+        <div class="bg-glow glow-2"></div>
+        <div class="bg-glow glow-3"></div>
+    </div>
+
+    <!-- 装饰层 -->
+    <div class="decor-layer">
+        <!-- 灯笼组 -->
+        <div class="lantern-group lantern-left">
+            <div class="lantern lantern-lg"></div>
+            <div class="lantern lantern-sm"></div>
+        </div>
+        <div class="lantern-group lantern-right">
+            <div class="lantern lantern-sm"></div>
+            <div class="lantern lantern-lg"></div>
+        </div>
+        
+        <!-- 飘带 -->
+        <div class="ribbon ribbon-1"></div>
+        <div class="ribbon ribbon-2"></div>
+        <div class="ribbon ribbon-3"></div>
+        
+        <!-- 祥云 -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        
+        <!-- 烟花粒子 -->
+        <div class="firework-container" id="fireworkContainer"></div>
+    </div>
+
+    <!-- 弹幕层 -->
+    <div class="marquee-container">
+        <div class="marquee" id="marquee"></div>
+    </div>
+
+    <!-- 红包画布 -->
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- 切割轨迹画布 -->
+    <canvas id="sliceCanvas"></canvas>
+
+    <!-- UI层 -->
+    <div class="ui-layer">
+        <!-- 顶部状态栏 -->
+        <div class="top-bar">
+            <div class="token-display">
+                <div class="token-icon-wrap">
+                    <div class="token-icon"></div>
+                </div>
+                <div class="token-info">
+                    <span class="token-label">代币</span>
+                    <span class="token-value" id="tokenValue">0</span>
+                </div>
+            </div>
+            <button class="wallet-btn" id="walletBtn">
+                <span class="wallet-icon"></span>
+                <span class="wallet-text">连接钱包</span>
+            </button>
+        </div>
+
+        <!-- 幸运值 -->
+        <div class="luck-container">
+            <div class="luck-icon"></div>
+            <div class="luck-bar">
+                <div class="luck-fill" id="luckFill"></div>
+                <div class="luck-shine"></div>
+            </div>
+            <span class="luck-text">幸运值</span>
+        </div>
+
+        <!-- 暴走模式 -->
+        <div class="frenzy-overlay" id="frenzyOverlay">
+            <div class="frenzy-bg"></div>
+            <div class="frenzy-content">
+                <div class="frenzy-title">暴走模式</div>
+                <div class="frenzy-timer" id="frenzyTimer">10</div>
+            </div>
+        </div>
+
+        <!-- 底部栏 -->
+        <div class="bottom-bar">
+            <div class="stat-card">
+                <span class="stat-num" id="todayClaimed">0</span>
+                <span class="stat-label">今日已领</span>
+            </div>
+            <button class="invite-btn" id="inviteBtn">
+                <span class="invite-icon"></span>
+                <span>邀请好友</span>
+            </button>
+            <div class="stat-card">
+                <span class="stat-num" id="inviteCount">0</span>
+                <span class="stat-label">邀请人数</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 特效容器 -->
+    <div class="fx-container" id="fxContainer"></div>
+
+    <!-- 邀请弹窗 -->
+    <div class="modal" id="inviteModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"></button>
+            <div class="modal-header">
+                <h3>邀请好友</h3>
+                <p>分享链接，好友领取时你获得额外加成</p>
+            </div>
+            <div class="modal-body">
+                <div class="invite-link-box">
+                    <input type="text" id="inviteLink" readonly>
+                    <button class="copy-btn" id="copyBtn">复制</button>
+                </div>
+                <div class="reward-list">
+                    <div class="reward-item">
+                        <div class="reward-badge">5</div>
+                        <span>银色聚宝盆</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="reward-badge gold">10</div>
+                        <span>金色聚宝盆</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="reward-badge legend">50</div>
+                        <span>传说聚宝盆</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
